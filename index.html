@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Portfolio Lab 3 - Eric Goyal</title>
+  <style>
+    /* ==========================================================================
+       1. CSS Reset & Base Page Styling
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #07162b; /* Rich deep dark blue page background */
+      color: #e0f2fe;
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Centered Main Container */
+    .container {
+      max-width: 1020px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       2. Header Card
+       ========================================================================== */
+    .header-card {
+      background: linear-gradient(135deg, #0f2744 0%, #133156 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-bottom: 4px solid #38bdf8; /* Glowing light blue bottom accent */
+      border-radius: 12px;
+      padding: 24px 20px;
+      margin-bottom: 24px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(2, 10, 24, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .header-card:hover {
+      box-shadow: 0 8px 26px rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .header-card h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #f0f9ff;
+      letter-spacing: -0.01em;
+    }
+
+    .header-card h1 span {
+      color: #38bdf8; /* Vibrant light blue for "Lab 3" */
+    }
+
+    /* ==========================================================================
+       3. Middle Section (Responsive Flexbox Layout)
+       ========================================================================== */
+    .content-row {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    /* Left Main Card */
+    .profile-card {
+      flex: 1 1 64%;
+      background-color: #0f2744;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(2, 10, 24, 0.45);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .profile-card:hover {
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+
+    /* Inner Dashed Profile Box */
+    .profile-box {
+      background-color: #0b1f38;
+      border: 2px dashed #38bdf8;
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .profile-box:hover {
+      border-color: #7dd3fc;
+      background-color: #0d2442;
+    }
+
+    /* Circular Avatar */
+    .avatar-wrapper {
+      flex-shrink: 0;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 3px solid #38bdf8;
+      overflow: hidden;
+      background-color: #163861;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-box:hover .avatar-wrapper {
+      transform: scale(1.03);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.42);
+    }
+
+    .avatar-wrapper img,
+    .avatar-wrapper svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Right Info Inside Dashed Box */
+    .profile-info {
+      flex: 1;
+    }
+
+    .profile-name {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .profile-subtitle {
+      font-size: 0.98rem;
+      color: #bae6fd;
+      font-weight: 500;
+    }
+
+    .role-highlight {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    /* Skill Pills Row */
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px 0;
+    }
+
+    .skill-pill {
+      background-color: #163861;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #bae6fd;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: default;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .skill-pill:hover {
+      background-color: #1e4b82;
+      border-color: #7dd3fc;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(56, 189, 248, 0.22);
+    }
+
+    /* Contact Me Action Button */
+    .btn-contact {
+      display: inline-block;
+      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+      color: #041326;
+      border: 1px solid #7dd3fc;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.28);
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-contact:hover {
+      background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 100%);
+      color: #030e1c;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.42);
+    }
+
+    .btn-contact:active {
+      transform: translateY(0);
+    }
+
+    /* About Me & This Lab Section */
+    .about-section h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .about-section p {
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       4. Right Sidebar Card (Quick Links)
+       ========================================================================== */
+    .sidebar-card {
+      flex: 1 1 32%;
+      background-color: #0f2744;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-left: 4px solid #38bdf8; /* Bright light blue left accent */
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 6px 20px rgba(2, 10, 24, 0.45);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .sidebar-card:hover {
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+
+    .sidebar-card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 16px;
+    }
+
+    .quick-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quick-links-list li a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #bae6fd;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    /* Custom small light blue square bullet */
+    .quick-links-list li a::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background-color: #38bdf8;
+      border-radius: 1px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .quick-links-list li a:hover {
+      color: #ffffff;
+      transform: translateX(4px);
+    }
+
+    .quick-links-list li a:hover::before {
+      background-color: #7dd3fc;
+      box-shadow: 0 0 8px #38bdf8;
+      transform: scale(1.25);
+    }
+
+    /* ==========================================================================
+       5. Footer Bar
+       ========================================================================== */
+    .footer-bar {
+      background-color: #040d1a;
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 16px rgba(2, 8, 20, 0.5);
+    }
+
+    /* ==========================================================================
+       6. Lightweight Interactive Modal Styles
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(3, 12, 26, 0.72);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      background-color: #0f2744;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-top: 4px solid #38bdf8;
+      border-radius: 12px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(2, 8, 20, 0.65);
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.22s ease;
+    }
+
+    .modal-backdrop.active .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f0f9ff;
+    }
+
+    .modal-close {
+      background: #163861;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: #1e4b82;
+      color: #ffffff;
+    }
+
+    .modal-body {
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .modal-body strong {
+      color: #7dd3fc;
+    }
+
+    .modal-body code {
+      background-color: #0b1f38;
+      color: #38bdf8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 0.85em;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-form input,
+    .modal-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: #f0f9ff;
+      background-color: #0b1f38;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .modal-form input::placeholder,
+    .modal-form textarea::placeholder {
+      color: #7dd3fc;
+      opacity: 0.55;
+    }
+
+    .modal-form input:focus,
+    .modal-form textarea:focus {
+      border-color: #38bdf8;
+      background-color: #0d2442;
+    }
+
+    .modal-status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: #163861;
+      border: 1px solid #38bdf8;
+      color: #bae6fd;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* ==========================================================================
+       7. Responsive Breakpoints (Mobile & Tablet)
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .content-row {
+        flex-direction: column;
+      }
+
+      .profile-card,
+      .sidebar-card {
+        width: 100%;
+        flex: none;
+      }
+
+      .profile-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px;
+        gap: 18px;
+      }
+
+      .skills-row {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header Section -->
+    <header class="header-card">
+      <h1>IT Portfolio <span>Laboratory 3</span></h1>
+    </header>
+
+    <!-- Main Two-Column Flexbox Layout -->
+    <main class="content-row">
+      <!-- Left Profile & About Card -->
+      <section class="profile-card" aria-label="Developer Profile">
+        <div class="profile-box">
+          <div class="avatar-wrapper">
+            <!-- Natural portrait photo with clean SVG fallback -->
+            <img
+              src="C:\Users\HP Laptop\eric\pic.mp4.jpg"
+              alt="Portrait of Eric Goyal"
+              onerror="this.style.display='none'; document.getElementById('fallback-avatar').style.display='block';"
+            />
+            <svg id="fallback-avatar" style="display:none;" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eric Goyal Avatar">
+              <rect width="120" height="120" fill="#163861" />
+              <circle cx="60" cy="45" r="22" fill="#7dd3fc" />
+              <path d="M22 112 C22 84, 98 84, 98 112 Z" fill="#38bdf8" />
+            </svg>
+          </div>
+
+          <div class="profile-info">
+            <h2 class="profile-name">Goyal, Eric</h2>
+            <p class="profile-subtitle">
+              <span class="role-highlight">Frontend Developer</span> &amp; Designer
+            </p>
+
+            <!-- Technical Skills Pills -->
+            <div class="skills-row" aria-label="Skills">
+              <span class="skill-pill">HTML</span>
+              <span class="skill-pill">CSS</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-pill">C#</span>
+            </div>
+
+            <!-- Interactive Contact Button -->
+            <button type="button" class="btn-contact" id="openContactBtn">
+              Contact Me
+            </button>
+          </div>
+        </div>
+
+        <!-- About Me & This Lab Description -->
+        <div class="about-section">
+          <h2>About Me &amp; This Lab</h2>
+          <p>
+            Dedicated to crafting intuitive user interfaces and mastering modern web development.
+			This interactive layout highlights the CSS box model, fluid hover effects, and 
+			responsive Flexbox architecture.
+          </p>
+        </div>
+      </section>
+
+      <!-- Right Quick Links Sidebar Card -->
+      <aside class="sidebar-card" aria-label="Quick Links">
+        <h2>Quick Links</h2>
+        <ul class="quick-links-list">
+          <li><a href="#lab1" data-modal="lab1">Lab 1 Overview</a></li>
+          <li><a href="#lab2" data-modal="lab2">Lab 2 Overview</a></li>
+          <li><a href="#source" data-modal="source">Source Code</a></li>
+        </ul>
+      </aside>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer-bar">
+      &copy; 2026 - Eric Goyal | ITC LAB - 0700 - 1000
+    </footer>
+  </div>
+
+  <!-- Lightweight Interactive Modal Popup -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Title</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-status" id="modalStatus"></div>
+    </div>
+  </div>
+
+  <script>
+    // Modal Elements
+    const modal = document.getElementById('infoModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalStatus = document.getElementById('modalStatus');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const openContactBtn = document.getElementById('openContactBtn');
+    const quickLinks = document.querySelectorAll('.quick-links-list a');
+
+    // Content dictionary for Quick Links
+    const linkDetails = {
+      lab1: {
+        title: 'Lab 1 Overview',
+        body: '<p> </p>'
+      },
+      lab2: {
+        title: 'Lab 2 Overview',
+        body: '<p> </p>'
+      },
+      source: {
+        title: 'Lab 3 Source Code Summary',
+        body: '<p> </p>'
+      }
+    };
+
+    function openModal(title, htmlContent) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = htmlContent;
+      modalStatus.style.display = 'none';
+      modalStatus.textContent = '';
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+    }
+
+    // Open Contact Me Modal
+    openContactBtn.addEventListener('click', function () {
+      openModal(
+        'Contact Eric Goyal',
+        `
+        <p style="margin-bottom: 12px;">Send a quick message regarding frontend development or ITC Lab coursework:</p>
+        <form class="modal-form" id="contactForm">
+          <input type="text" id="senderName" placeholder="Your Name" required />
+          <input type="email" id="senderEmail" placeholder="Your Email" required />
+          <textarea id="senderMessage" rows="3" placeholder="Write your message here..." required></textarea>
+          <button type="submit" class="btn-contact" style="width: 100%;">Send Message</button>
+        </form>
+        `
+      );
+
+      const contactForm = document.getElementById('contactForm');
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        modalStatus.textContent = `Thank you, ${name}! Your message has been sent to Eric Goyal.`;
+        modalStatus.style.display = 'block';
+        contactForm.reset();
+      });
+    });
+
+    // Open Quick Links Modals
+    quickLinks.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        const key = this.getAttribute('data-modal');
+        const info = linkDetails[key];
+        if (info) {
+          openModal(info.title, info.body);
+        }
+      });
+    });
+
+    // Close Modal Handlers
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('active')) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
